@@ -1,0 +1,146 @@
+/* The paper world. Colours come from .story (story.css). */
+.paper {
+  /* Focus point: where the current drawing sits on screen. Kept right of the text panel. */
+  --world-scale: 1; --fx: max(66vw, calc(33.5rem + 330px * var(--world-scale))); --fy: max(46vh, 345px); --t-ink: 1.05s;
+  position: fixed; inset: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 62% 42%, #fffdf8, #f5efe3 85%);
+}
+.zoom, .lens { position: absolute; inset: 0; transform-origin: var(--fx) var(--fy); }
+.zoom { scale: var(--world-scale); }
+.lens { transition: rotate var(--pan) var(--ease); }
+
+/* Grids: far blueprint, graph paper, near dots */
+.grid { position: absolute; inset: -100%; transition: background-position var(--pan) var(--ease); }
+.grid-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(79, 124, 196, 0.16) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(79, 124, 196, 0.16) 1.5px, transparent 1.5px);
+  background-size: 200px 200px;
+}
+.grid-graph {
+  background-image:
+    linear-gradient(to right, rgba(38, 34, 30, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 34, 30, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.grid-dots {
+  background-image:
+    radial-gradient(circle, rgba(38, 34, 30, 0.13) 1.2px, transparent 1.7px),
+    radial-gradient(circle, rgba(232, 112, 106, 0.35) 2.2px, transparent 2.8px);
+  background-size: 28px 28px, 168px 168px;
+}
+
+.layer { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: transform var(--pan) var(--ease); will-change: transform; }
+
+/* A slide's drawing: faint pencil until the camera arrives */
+.set { position: absolute; width: 640px; height: 480px; opacity: 0.4; transition: opacity 0.8s ease; }
+.set.is-active { opacity: 1; }
+
+.doodle { display: block; width: 100%; height: 100%; overflow: visible; --k: 0.8; }
+.doodle.placed { position: absolute; }
+
+/* Strokes draw themselves: dash = whole path (pathLength 1), offset 1 = hidden */
+.ink {
+  fill: none; stroke: var(--ink); stroke-width: calc(2.6px * var(--k)); stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 0;
+}
+.ink.bold { stroke-width: calc(4.5px * var(--k)); }
+.ink.tone-coral { stroke: var(--coral); }
+.ink.tone-blue { stroke: var(--blue); }
+.ink.tone-soft { stroke: #a39a90; }
+.wash { opacity: 0.85; }
+.wash.tone-coral { fill: #f7bdb7; }
+.wash.tone-mustard { fill: #f6d88a; }
+.wash.tone-mint { fill: #bfe3cd; }
+.wash.tone-blue { fill: #c6d8f2; }
+.wash.tone-pink { fill: #fbd0ca; }
+.wash.tone-paper { fill: #fffdf8; opacity: 1; }
+.scribble { font-family: var(--hand); font-weight: 700; fill: var(--ink); }
+.scribble.tone-coral { fill: var(--coral-ink); }
+.scribble.tone-blue { fill: #2f5c9e; }
+.scribble.tone-soft { fill: #8a8178; }
+
+.set.is-active .ink { animation: draw 1.1s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--t-ink) + var(--d)) both; }
+.set.is-active .wash, .set.is-active .scribble { animation: fade 0.9s ease calc(var(--t-ink) + var(--d)) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Frames: polaroid, sticky note, sketchy card */
+.frame {
+  position: absolute; display: flex; flex-direction: column; rotate: var(--r);
+  padding: 12px 12px 42px; background: #fffefb;
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.12), 0 10px 22px -8px rgba(60, 40, 20, 0.28);
+}
+.frame-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #f8f4ec; border: 1px solid rgba(38, 34, 30, 0.07); padding: 8px; }
+.frame-caption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 26px/1.1 var(--hand); color: var(--ink); white-space: nowrap; }
+.frame-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 18%; }
+.frame-label { font: 700 30px var(--hand); color: var(--ink); }
+
+.frame-sticky { padding: 16px 16px 44px; border-radius: 2px 2px 16px 2px; box-shadow: 0 14px 16px -12px rgba(60, 40, 20, 0.35); }
+.frame-sticky .frame-body { background: none; border: 0; }
+.frame-card { padding: 10px; background: #fffdf8; border: 2px solid var(--ink); border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px; box-shadow: 3px 4px 0 rgba(38, 34, 30, 0.12); }
+.frame-card .frame-body { background: none; border: 0; }
+.frame-card:has(.frame-caption) { padding-bottom: 40px; }
+.frame.tone-mustard { background: #fde9a6; }
+.frame.tone-mint { background: #d5efdf; }
+.frame.tone-pink { background: #fcdad5; }
+.frame.tone-blue { background: #dce8f8; }
+
+.tape {
+  position: absolute; z-index: 1; top: -13px; left: 50%; width: 96px; height: 28px; translate: -50% 0; rotate: -4deg;
+  background: rgba(232, 112, 106, 0.38);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 0, 100% 4%, 95% 50%, 100% 96%, 30% 100%, 22% 90%, 14% 100%, 0 92%, 4% 50%);
+}
+.frame:nth-child(even) .tape { background: rgba(79, 124, 196, 0.32); rotate: 5deg; }
+
+.set.is-active .frame { animation: fly 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.75s + var(--i) * 0.16s) both; }
+@keyframes fly {
+  from { opacity: 0; transform: translate(var(--from-x), var(--from-y)) rotate(14deg) scale(1.12); }
+  50% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+/* Handwritten notes write in from left to right */
+.note { position: absolute; margin: 0; font-family: var(--hand); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--ink); }
+.note.tone-coral { color: var(--coral-ink); }
+.note.tone-soft { color: #7a7168; }
+.set.is-active .note { animation: write 0.9s ease calc(1.5s + var(--i) * 0.2s) both; }
+@keyframes write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -5% -10% 0); } }
+
+/* Hello: today's plan */
+.plan-title { margin: 0 0 6px; font: 700 28px/1 var(--hand); color: var(--ink); align-self: flex-start; }
+.frame-sticky:has(.plan) .frame-body { flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.plan { list-style: none; margin: 0; padding: 0; font: 500 26px/1.35 var(--hand); color: var(--ink); }
+.plan li::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 10px; border: 2px solid var(--ink); border-radius: 3px 5px 2px 4px; vertical-align: -1px; }
+
+/* Pencil trail between drawings, with a year ruler on the work row */
+.trail { position: absolute; overflow: visible; }
+.trail-ghost { fill: none; stroke: rgba(38, 34, 30, 0.25); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 14; }
+.trail-ink { fill: none; stroke: var(--coral); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--pan) var(--ease); }
+.trail-ink.is-drawn { stroke-dashoffset: 0; }
+.tick path { stroke: #8a8178; stroke-width: 2.5; stroke-linecap: round; }
+.tick text { font: 700 26px var(--hand); fill: #8a8178; }
+.tick-major path { stroke: var(--ink); stroke-width: 3; }
+.tick-major text { font-size: 36px; fill: var(--ink); }
+.here { transition: transform var(--pan) var(--ease); }
+.here circle { fill: var(--coral); }
+.here .here-ring { fill: none; stroke: var(--coral); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+.chapter { position: absolute; margin: 0; font: 700 58px/0.95 var(--hand); color: var(--ink); white-space: nowrap; }
+.chapter-n { display: block; font-size: 28px; color: var(--coral-ink); }
+
+.scatter { opacity: 0.55; }
+.scatter-tape { fill: rgba(79, 124, 196, 0.22); }
+
+@media (max-width: 1200px) {
+  .paper { --world-scale: 0.72; }
+}
+/* Stacked: drawing on top, text below (matches story.css) */
+@media (max-width: 1000px) {
+  .paper { --world-scale: 0.66; --fx: 50vw; --fy: 25vh; }
+  .chapter { display: none; } /* would collide with the top bar */
+}
+@media (max-width: 600px) {
+  .paper { --world-scale: 0.54; --fy: 23vh; }
+}

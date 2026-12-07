@@ -13,7 +13,7 @@ export default function YearCounter({ year, prefix = "" }) {
     const t0 = performance.now();
     let raf;
     const tick = (now) => {
-      const p = duration ? Math.min((now - t0) / duration, 1) : 1;
+      const p = duration ? Math.min(Math.max((now - t0) / duration, 0), 1) : 1;
       current.current = Math.round(from + (year - from) * p);
       setShown(current.current);
       if (p < 1) raf = requestAnimationFrame(tick);

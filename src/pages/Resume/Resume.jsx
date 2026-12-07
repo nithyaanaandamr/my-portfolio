@@ -1,4 +1,4 @@
-import { PROFILE, SKILLS, EXPERIENCE, PROJECTS, EARLIER_PROJECTS, HOBBIES, EDUCATION } from "../../data/profile";
+import { PROFILE, SKILLS, EXPERIENCE, PROJECTS, EARLIER_PROJECTS, EDUCATION } from "../../data/profile";
 import "./resume.css";
 
 const strip = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -65,12 +65,6 @@ export default function Resume() {
             </Entry>
           ))}
           <p className="r-text"><strong>Earlier:</strong> {EARLIER_PROJECTS.map((p) => `${p.name} (${p.stack})`).join("; ")}.</p>
-        </Section>
-
-        <Section title="Hobby">
-          {HOBBIES.map((h) => (
-            <p className="r-text" key={h.name}><strong>{h.name}</strong> <em>({h.stack}).</em> {h.summary}</p>
-          ))}
         </Section>
 
         <Section title="Education">

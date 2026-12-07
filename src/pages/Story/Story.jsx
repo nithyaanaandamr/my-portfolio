@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import "@fontsource/caveat/latin-500.css";
+import "@fontsource/caveat/latin-700.css";
 import { SLIDES } from "../../data/story";
+import { useAmbient } from "../../hooks/useAmbient";
+import { useAutoplay } from "../../hooks/useAutoplay";
+import Sketchbook from "./sketch/Sketchbook";
 import Slide from "./Slide";
+import Rail from "./Rail";
 import YearCounter from "./YearCounter";
 import "./story.css";
 
@@ -12,13 +18,37 @@ const KEY_ACTIONS = {
   Home: () => 0, End: () => last,
 };
 
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Longer slides stay longer: roughly 2s per card.
+const dwellFor = (slide) => (slide.kind === "intro" ? 8000 : 8000 + 2200 * (slide.items?.length ?? 0));
+
+// Deep link: #/?slide=future
+function initialIndex() {
+  const id = window.location.hash.match(/slide=(\w+)/)?.[1];
+  return Math.max(0, SLIDES.findIndex((s) => s.id === id));
+}
+
 export default function Story() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex);
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const [music, setMusic] = useState(false);
   const headingRef = useRef(null);
   const moved = useRef(false);
   const slide = SLIDES[index];
 
   const go = useCallback((n) => { moved.current = true; setIndex(clamp(n)); }, []);
+  const advance = useCallback(() => {
+    if (index >= last) setPlaying(false);
+    else setIndex(index + 1);
+  }, [index]);
+  const stopAutoplay = useCallback(() => setPlaying(false), []);
+  const togglePlay = () => {
+    if (!playing && index === last) setIndex(0);
+    setPlaying((p) => !p);
+  };
+
+  useAutoplay({ playing, dwellMs: dwellFor(slide), index, onAdvance: advance, onInteract: stopAutoplay });
+  useAmbient(music, slide.era);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -27,41 +57,37 @@ export default function Story() {
       const action = KEY_ACTIONS[e.key];
       if (!action) return;
       e.preventDefault();
-      setIndex((i) => { moved.current = true; return clamp(action(i)); });
+      moved.current = true;
+      setIndex((i) => clamp(action(i)));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Move focus to the new heading so screen readers announce it (not on first load).
+  // After the viewer navigates, move focus to the new heading so screen readers announce it.
   useEffect(() => { if (moved.current) headingRef.current?.focus({ preventScroll: true }); }, [index]);
 
   return (
     <div className="story">
+      <Sketchbook index={index} />
+
       <header className="topbar">
         <span className="brand">N.R</span>
-        <a href="#/resume">Resume</a>
+        <a className="topbar-link" href="#/resume">Resume</a>
       </header>
 
-      <main className="stage">
-        <YearCounter year={slide.year} prefix={slide.prefix} />
-        <Slide key={slide.id} slide={slide} headingRef={headingRef} />
+      <main className={`stage stage-${slide.kind}`}>
+        <div className="panel-wrap">
+          {slide.year && <YearCounter year={slide.year} prefix={slide.prefix} />}
+          <div className="panel">
+            <Slide key={slide.id} slide={slide} headingRef={headingRef} />
+          </div>
+        </div>
       </main>
 
-      <nav className="rail" aria-label="Story navigation">
-        <button className="btn" onClick={() => go(index - 1)} disabled={index === 0}>← Back</button>
-        <ol className="stops">
-          {SLIDES.map((s, i) => (
-            <li key={s.id}>
-              <button className="stop" onClick={() => go(i)} aria-current={i === index ? "step" : undefined}>
-                <span className="dot" aria-hidden="true" />
-                <span className="stop-label">{s.rail}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <button className="btn primary" onClick={() => go(index + 1)} disabled={index === last}>Next →</button>
-      </nav>
+      {playing && <div className="progress" key={index} style={{ animationDuration: `${dwellFor(slide)}ms` }} aria-hidden="true" />}
+
+      <Rail index={index} onGo={go} playing={playing} onTogglePlay={togglePlay} music={music} onToggleMusic={() => setMusic((m) => !m)} />
 
       <p className="sr-only" aria-live="polite">Slide {index + 1} of {SLIDES.length}: {slide.title}</p>
     </div>

@@ -1,39 +1,13 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import Label from "../Label";
-import { Halo, Neon, Pet } from "./shared";
+import { Halo, Neon } from "./shared";
+import Emblem from "./Emblem";
+import gatewayLogo from "../../../../assets/logos/llm-gateway.svg";
+import petLogo from "../../../../assets/logos/pet-slm.svg";
 import { yearToX } from "../constants";
 
 const X = yearToX(2026);
-const STREAM = 18;
-
-// LLM Gateway: an arch that requests stream through.
-function GatewayArch({ position }) {
-  const dots = useRef([]);
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    dots.current.forEach((m, i) => {
-      if (!m) return;
-      m.position.x = 5 - ((t * 2.2 + i * 0.8) % (STREAM * 0.8)) * 0.7;
-      m.position.y = 0.9 + Math.sin(i * 1.9) * 0.45;
-      m.position.z = Math.cos(i * 2.3) * 0.5;
-    });
-  });
-  return (
-    <group position={position}>
-      <group rotation={[0, Math.PI / 2, 0]} position={[0, 0.1, 0]}>
-        <mesh><torusGeometry args={[1.6, 0.12, 12, 40, Math.PI]} /><Neon color="#e8706a" /></mesh>
-      </group>
-      <group position={[0, 0.1, 0]}>
-        {Array.from({ length: STREAM }, (_, i) => (
-          <mesh key={i} ref={(m) => { dots.current[i] = m; }}><sphereGeometry args={[0.09, 8, 8]} /><meshBasicMaterial color="#ffd2cd" /></mesh>
-        ))}
-      </group>
-      <Halo color="#e8706a" scale={5} position={[0, 1.2, 0]} />
-      <Label text="LLM Gateway" position={[0, -0.5, 1]} scale={0.45} font="ui-monospace, monospace" color="#ede6e4" size={90} />
-    </group>
-  );
-}
 
 // ally-checker: a magnifier that ticks a box.
 function AllyChecker({ position }) {
@@ -78,13 +52,10 @@ function FilmFrame({ position }) {
 export default function NowSet() {
   return (
     <group position={[X, 0, -3]}>
-      <GatewayArch position={[3, 0, 0]} />
-      <group position={[-0.1, 0, 0]}>
-        <Pet position={[0, 0, 0]} />
-        <Label text="pet-slm" position={[0, -0.5, 1]} scale={0.45} font="ui-monospace, monospace" color="#ede6e4" size={90} />
-      </group>
-      <AllyChecker position={[-3.2, 0, 0]} />
-      <FilmFrame position={[-6.4, 0, 0]} />
+      <Emblem url={gatewayLogo} label="LLM Gateway" glow="#e8706a" position={[3.8, 2.3, 0]} />
+      <Emblem url={petLogo} label="pet-slm" glow="#ff8f87" position={[-0.4, 2.3, 0]} phase={1.3} />
+      <AllyChecker position={[-3.4, 0, 0]} />
+      <FilmFrame position={[-6.6, 0, 0]} />
     </group>
   );
 }

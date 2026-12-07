@@ -46,5 +46,5 @@ export const POSES = {
     ...at(2028, 1, 0),
     via: [{ pos: new THREE.Vector3(-6, 3.2, 0.5), look: new THREE.Vector3(14, 3, -0.5) }], // through the present gate
   },
-  contact: { pos: new THREE.Vector3(-50, 40, 95), look: new THREE.Vector3(-50, 0, 0), fog: 500 },
+  contact: { pos: new THREE.Vector3(-50, 40, 95), look: new THREE.Vector3(-50, -22, 0), fog: 500 },
 };

@@ -5,6 +5,11 @@
 .scene-layer canvas { display: block; }
 .scene-fallback { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, #3a1d1a, #0a0909 70%); }
 
+/* Closing slide sits low, over a soft shade, so the scene doesn't fight the text */
+.stage-outro { align-items: flex-end; padding-bottom: calc(var(--bar) + 6rem); }
+.stage-outro::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 65vh; z-index: -1; pointer-events: none; background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); }
+.stage-outro .panel { background: none; }
+
 /* Cinema dressing: vignette, film grain, letterbox bars */
 .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7) 100%); }
 .grain {
@@ -33,7 +38,8 @@
   width: min(32rem, 100%); max-height: calc(100dvh - var(--bar) * 2 - 11rem); overflow-y: auto; padding: 1.4rem 1.5rem;
   background: rgba(10, 9, 9, 0.58); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px;
 }
-.stage-intro .panel, .stage-outro .panel { background: none; border-color: transparent; backdrop-filter: none; overflow: visible; width: min(44rem, 100%); }
+.stage-intro .panel { background: none; }
+.stage-intro .panel, .stage-outro .panel { border-color: transparent; backdrop-filter: none; overflow: visible; width: min(44rem, 100%); }
 
 .slide { animation: enter 0.7s ease both; }
 @keyframes enter { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
@@ -50,8 +56,9 @@ kbd { font: 0.85rem var(--mono); border: 1px solid var(--border); border-radius:
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem 1rem; transition: transform 0.2s, border-color 0.2s; }
 .card:hover { transform: translateX(4px); border-color: var(--accent); }
-.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
-.card h3 { margin: 0; font-size: 1.1rem; }
+.card-head { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.card h3 { margin: 0; font-size: 1.1rem; margin-right: auto; }
+.card-logo { border-radius: 10px; flex: none; align-self: center; }
 .card h3 a { color: var(--text); }
 .card p { margin: 0.35rem 0 0.55rem; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
 .badge { font: 0.72rem var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.1rem 0.6rem; }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa99f"/>
+      <stop offset="1" stop-color="#e8706a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="#1a1212" stroke="url(#g)" stroke-width="14"/>
+  <!-- the gate -->
+  <path d="M150 392V252a106 106 0 0 1 212 0v140" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M112 404h288" stroke="url(#g)" stroke-width="14" stroke-linecap="round" opacity=".6"/>
+  <circle cx="256" cy="146" r="15" fill="#fff"/>
+  <!-- requests streaming through -->
+  <g stroke="#ffd2cd" stroke-width="12" stroke-linecap="round" fill="none">
+    <path d="M52 280h64M190 280h132" opacity=".95"/>
+    <path d="M52 330h40M166 330h156" opacity=".95"/>
+    <path d="M52 380h72M198 380h124" opacity=".95"/>
+    <path d="M436 318l22 12-22 12"/>
+  </g>
+  <g fill="#ffd2cd">
+    <circle cx="386" cy="280" r="7"/><circle cx="420" cy="280" r="7" opacity=".6"/>
+    <circle cx="386" cy="380" r="7"/><circle cx="420" cy="380" r="7" opacity=".6"/>
+  </g>
+</svg>

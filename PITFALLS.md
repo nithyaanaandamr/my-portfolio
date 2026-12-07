@@ -32,3 +32,4 @@
 - **Lint:** `react-hooks/immutability` rejects mutating objects built in render. Build mutable animation state lazily inside `useFrame` (see `CollegeSet.jsx`).
 - **Testing headless:** `#/?slide=<id>` deep-links a slide. Chrome headless needs `--use-angle=swiftshader --enable-unsafe-swiftshader` for WebGL.
 - **Look:** no post-processing glow; halos are additive sprites. Cheaper, works on weak GPUs.
+- **Logos, not models:** pet-slm and LLM Gateway are flat SVG logos (`src/assets/logos/`) shown as floating emblems (`sets/Emblem.jsx`) and on the story cards. Textures load without suspending (a suspending texture blanked the whole scene until it loaded). Emblems use `yaw` to face the camera: + when looking at the past, - when looking at the future. They are double-sided as a safety net.

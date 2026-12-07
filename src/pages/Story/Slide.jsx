@@ -4,6 +4,7 @@ function Card({ item }) {
   return (
     <li className="card">
       <div className="card-head">
+        {item.logo && <img className="card-logo" src={item.logo} alt="" width="36" height="36" />}
         <h3>{item.link ? <a href={item.link} target="_blank" rel="noreferrer">{item.title}</a> : item.title}</h3>
         {item.badge && <span className="badge">{item.badge}</span>}
       </div>

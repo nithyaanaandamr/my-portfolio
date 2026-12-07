@@ -1,4 +1,6 @@
 import { PROFILE } from "./profile";
+import gatewayLogo from "../assets/logos/llm-gateway.svg";
+import petLogo from "../assets/logos/pet-slm.svg";
 
 // Order = the journey: now -> past -> future. `year` drives the time counter.
 // kind: "intro" | "era" | "outro". era: mood for music and colour grade.
@@ -16,9 +18,9 @@ export const SLIDES = [
     title: "Building in the open",
     lede: "Alongside work, I'm building towards one idea: AI you can run, trust and let everyone use. Plus one hobby for fun.",
     items: [
-      { title: "LLM Gateway", badge: "Phase 0 · foundations", tags: ["TypeScript", "Fastify", "Redis", "Postgres"], link: "https://github.com/nithyaanaandamr/LLM_Gateway",
+      { title: "LLM Gateway", logo: gatewayLogo, badge: "Phase 0 · foundations", tags: ["TypeScript", "Fastify", "Redis", "Postgres"], link: "https://github.com/nithyaanaandamr/LLM_Gateway",
         text: "A proxy between an app and an LLM provider. Keys, cost tracking, rate limits, budget caps, a dashboard. Fast path on Redis; logging on a queue." },
-      { title: "pet-slm", badge: "Scaffold · private", tags: ["Python", "Distillation"],
+      { title: "pet-slm", logo: petLogo, badge: "Scaffold · private", tags: ["Python", "Distillation"],
         text: "A small language model that behaves like a pet. A big teacher model writes the lessons; a small student learns them. Aims to run on an 8 GB laptop." },
       { title: "ally-checker", badge: "Early · private", tags: ["Accessibility", "Cross-platform"],
         text: "A cross-platform accessibility testing app. Just getting started." },

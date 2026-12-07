@@ -5,6 +5,7 @@
 - **Title:** resume PDF said "Member Technical Staff", the old site said "SDE 2". Both are shown as "SDE 2 (Member Technical Staff)". Keep them in sync.
 - **No invented numbers:** the old site claimed "thousands of concurrent users" and "led WCAG". Removed because no figures were provided. Add real metrics to `EXPERIENCE` when available.
 - **Private repos:** `pet-slm` and `ally-checker` are private, so they are named without links. Status labels ("Scaffold", "Early") must match the repo; update them as the repos grow.
+- **video-gen is a hobby:** shown as "Hobby", not a project. Private repo, no link. It does not use LoRA (its own PITFALLS.md says so).
 - **"Next" slide is a draft** of future goals. The owner should reword it.
 
 ## Routing

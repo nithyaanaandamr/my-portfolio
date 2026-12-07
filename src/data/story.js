@@ -13,7 +13,7 @@ export const SLIDES = [
     id: "now", kind: "era", year: 2026, rail: "Now",
     kicker: "Now · 2026",
     title: "Building in the open",
-    lede: "Alongside work, I'm building four things that point at one idea: AI you can run, trust and let everyone use.",
+    lede: "Alongside work, I'm building towards one idea: AI you can run, trust and let everyone use. Plus one hobby for fun.",
     items: [
       { title: "LLM Gateway", badge: "Phase 0 · foundations", tags: ["TypeScript", "Fastify", "Redis", "Postgres"], link: "https://github.com/nithyaanaandamr/LLM_Gateway",
         text: "A proxy between an app and an LLM provider. Keys, cost tracking, rate limits, budget caps, a dashboard. Fast path on Redis; logging on a queue." },
@@ -21,6 +21,8 @@ export const SLIDES = [
         text: "A small language model that behaves like a pet. A big teacher model writes the lessons; a small student learns them. Aims to run on an 8 GB laptop." },
       { title: "ally-checker", badge: "Early · private", tags: ["Accessibility", "Cross-platform"],
         text: "A cross-platform accessibility testing app. Just getting started." },
+      { title: "video-gen", badge: "Hobby · private", tags: ["Python", "Qwen3", "FLUX.2 Klein", "LTX-Video"],
+        text: "A local pipeline that turns a written story into a storyboard and animated preview. A human reviews each stage." },
       { title: "This portfolio", badge: "Live", tags: ["React", "Vite", "Keyboard-friendly"], link: PROFILE.links.github,
         text: "You're inside it. Two views: this story, and a one-page resume." },
     ],

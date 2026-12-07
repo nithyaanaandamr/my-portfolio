@@ -71,6 +71,15 @@ export const PROJECTS = [
   },
 ];
 
+export const HOBBIES = [
+  {
+    name: "video-gen",
+    stack: "Python, Qwen3, FLUX.2 Klein, LTX-Video, ComfyUI",
+    summary:
+      "Local pipeline that turns a written story into a storyboard and animated preview, with a human review step at each stage. Two short films produced end to end.",
+  },
+];
+
 export const EARLIER_PROJECTS = [
   { name: "Image regeneration with a genetic algorithm", stack: "Python, GARI", summary: "Rebuilt low-quality images and compared which image types the algorithm handles best." },
   { name: "Smart traffic management with deep learning", stack: "Python, YOLO", summary: "Switched traffic signals from object detection on video snapshots." },

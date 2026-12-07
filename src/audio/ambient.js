@@ -1,79 +1,95 @@
-// Procedural ambient music (no audio files). Mood shifts with the era.
+// Procedural music (no audio files): a soft pad and music-box notes.
+// Light and airy to match the paper look. Mood shifts with the era.
 const MOODS = {
-  past: { chord: [110, 164.8, 196, 246.9], scale: [220, 246.9, 293.7, 329.6, 392] }, // Am7: warm, wistful
-  present: { chord: [130.8, 196, 261.6, 329.6], scale: [261.6, 293.7, 329.6, 392, 440] }, // C: steady
-  future: { chord: [146.8, 220, 293.7, 370], scale: [293.7, 370, 440, 493.9, 587.3] }, // D: open, bright
+  personal: { chord: [174.6, 220, 261.6, 329.6], scale: [523.3, 587.3, 698.5, 784, 880] }, // Fmaj7: warm
+  past: { chord: [220, 261.6, 329.6, 392], scale: [440, 523.3, 587.3, 659.3, 784] }, // Am7: wistful
+  present: { chord: [261.6, 329.6, 392, 493.9], scale: [523.3, 587.3, 659.3, 784, 880] }, // Cmaj7: steady
+  future: { chord: [293.7, 370, 440, 554.4], scale: [587.3, 659.3, 740, 880, 987.8] }, // Dmaj7: bright
 };
 
-export function createAmbient() {
-  const ctx = new AudioContext();
+function createBus(ctx) {
   const master = ctx.createGain();
   master.gain.value = 0;
-  master.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 2.5);
+  master.gain.linearRampToValueAtTime(0.14, ctx.currentTime + 2.5);
 
   const filter = ctx.createBiquadFilter();
   filter.type = "lowpass";
-  filter.frequency.value = 900;
+  filter.frequency.value = 1800;
   const lfo = ctx.createOscillator();
   const lfoGain = ctx.createGain();
-  lfo.frequency.value = 0.07;
-  lfoGain.gain.value = 350;
+  lfo.frequency.value = 0.08;
+  lfoGain.gain.value = 500;
   lfo.connect(lfoGain).connect(filter.frequency);
   lfo.start();
 
   const echo = ctx.createDelay(1);
   const feedback = ctx.createGain();
-  echo.delayTime.value = 0.55;
-  feedback.gain.value = 0.4;
+  echo.delayTime.value = 0.38;
+  feedback.gain.value = 0.32;
   echo.connect(feedback).connect(echo);
   filter.connect(master);
   echo.connect(master);
   master.connect(ctx.destination);
+  return { master, filter, echo };
+}
 
-  // Pad: four voices, each two slightly detuned oscillators.
-  const voices = MOODS.present.chord.map((f) =>
-    [-4, 4].map((detune) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = "sawtooth";
-      o.frequency.value = f;
-      o.detune.value = detune;
-      g.gain.value = 0.07;
-      o.connect(g).connect(filter);
-      o.start();
-      return o;
-    }),
-  );
-
-  let mood = MOODS.present;
-  const pluck = () => {
-    const f = mood.scale[Math.floor(Math.random() * mood.scale.length)];
+// Pad: one soft triangle voice per chord note.
+function createPad(ctx, out, chord) {
+  return chord.map((f) => {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
-    const now = ctx.currentTime;
     o.type = "triangle";
     o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-    o.connect(g);
-    g.connect(filter);
-    g.connect(echo);
+    g.gain.value = 0.035;
+    o.connect(g).connect(out);
+    o.start();
+    return o;
+  });
+}
+
+// Music-box note: a sine plus a quiet octave, quick attack, gentle fade.
+function pluck(ctx, bus, f) {
+  const now = ctx.currentTime;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.16, now + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+  g.connect(bus.filter);
+  g.connect(bus.echo);
+  [[f, 1], [f * 2, 0.25]].forEach(([freq, level]) => {
+    const o = ctx.createOscillator();
+    const lg = ctx.createGain();
+    o.type = "sine";
+    o.frequency.value = freq;
+    lg.gain.value = level;
+    o.connect(lg).connect(g);
     o.start(now);
-    o.stop(now + 2.4);
-  };
-  const timer = setInterval(pluck, 2600);
+    o.stop(now + 1.7);
+  });
+}
+
+export function createAmbient() {
+  const ctx = new AudioContext();
+  const bus = createBus(ctx);
+  let mood = MOODS.personal;
+  const pad = createPad(ctx, bus.filter, mood.chord);
+
+  // Skip some beats so the melody feels loose, not mechanical.
+  const timer = setInterval(() => {
+    if (Math.random() < 0.3) return;
+    pluck(ctx, bus, mood.scale[Math.floor(Math.random() * mood.scale.length)]);
+  }, 950);
 
   return {
     setMood(name) {
       mood = MOODS[name] ?? MOODS.present;
       const t = ctx.currentTime;
-      voices.forEach((pair, i) => pair.forEach((o) => o.frequency.linearRampToValueAtTime(mood.chord[i], t + 3)));
+      pad.forEach((o, i) => o.frequency.linearRampToValueAtTime(mood.chord[i], t + 3));
     },
     stop() {
       clearInterval(timer);
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8);
+      bus.master.gain.cancelScheduledValues(ctx.currentTime);
+      bus.master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8);
       setTimeout(() => ctx.close(), 1000);
     },
     resume: () => ctx.resume(),

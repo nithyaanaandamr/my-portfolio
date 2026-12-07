@@ -57,7 +57,7 @@ export const PROJECTS = [
   {
     name: "pet-slm",
     status: "In progress",
-    stack: "Python, distillation, LoRA",
+    stack: "Python, distillation",
     summary:
       "Small language model that behaves like a pet. A large teacher model writes training data and a small student learns from it. Target: runs on an 8 GB machine.",
     link: null,

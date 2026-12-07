@@ -17,7 +17,7 @@ export const SLIDES = [
     items: [
       { title: "LLM Gateway", badge: "Phase 0 · foundations", tags: ["TypeScript", "Fastify", "Redis", "Postgres"], link: "https://github.com/nithyaanaandamr/LLM_Gateway",
         text: "A proxy between an app and an LLM provider. Keys, cost tracking, rate limits, budget caps, a dashboard. Fast path on Redis; logging on a queue." },
-      { title: "pet-slm", badge: "Scaffold · private", tags: ["Python", "Distillation", "LoRA"],
+      { title: "pet-slm", badge: "Scaffold · private", tags: ["Python", "Distillation"],
         text: "A small language model that behaves like a pet. A big teacher model writes the lessons; a small student learns them. Aims to run on an 8 GB laptop." },
       { title: "ally-checker", badge: "Early · private", tags: ["Accessibility", "Cross-platform"],
         text: "A cross-platform accessibility testing app. Just getting started." },

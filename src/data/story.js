@@ -106,7 +106,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: "future", section: "work", era: "future", kind: "era", year: 2028, prefix: "→", rail: "Next",
+    id: "future", section: "work", era: "future", kind: "era", year: 2027, prefix: "→", suffix: "and beyond!", rail: "Next",
     kicker: "Next",
     title: "Where I'm headed",
     lede: "A direction, not a promise.",

@@ -38,6 +38,7 @@
   border: 3px solid var(--coral); border-radius: 9px; background: rgba(255, 253, 248, 0.85);
   pointer-events: none; user-select: none;
 }
+.year small { display: block; font-size: 0.85rem; text-align: right; }
 .panel-wrap:has(.year) .kicker { padding-right: 6.5rem; }
 
 /* The text sits on a taped index card */

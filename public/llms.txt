@@ -1,0 +1,8 @@
+# Nithyaanaandam R
+
+> Frontend engineer (SDE 2 / Member Technical Staff) at Zoho Corporation, Chennai. Works on real-time collaboration, accessibility and, outside work, AI tooling.
+
+- [Story](https://nithyaanaandamr.github.io/my-portfolio/): interactive timeline, now to past to future
+- [Resume](https://nithyaanaandamr.github.io/my-portfolio/#/resume): one-page formal resume
+- [LLM Gateway](https://github.com/nithyaanaandamr/LLM_Gateway): proxy with key management, cost tracking and rate limits (in progress)
+- [LinkedIn](https://www.linkedin.com/in/nithyaanaandam-radhakrishnan-153aa4228/)

@@ -11,7 +11,7 @@ export function Neon({ color, intensity = 1.1, ...rest }) {
 export function Halo({ color, scale = 3, position }) {
   const map = useMemo(() => makeGlowTexture(), []);
   return (
-    <sprite position={position} scale={[scale, scale, 1]}>
+    <sprite position={position} scale={[scale, scale, 1]} renderOrder={-1}>
       <spriteMaterial map={map} color={color} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
     </sprite>
   );

@@ -38,7 +38,7 @@ const at = (year, dir, dx, fog = 90) => ({
 
 export const POSES = {
   hello: { pos: new THREE.Vector3(30, 8, 20), look: new THREE.Vector3(-4, 3, -3), fog: 220 },
-  now: at(2026, -1, -1.7),
+  now: at(2026, -1, 0),
   zoho: at(2023, -1, -1),
   intern: at(2022, -1, -0.8),
   college: at(2019, -1, -2),

@@ -1,61 +1,20 @@
-import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import Label from "../Label";
-import { Halo, Neon } from "./shared";
 import Emblem from "./Emblem";
+import { yearToX } from "../constants";
 import gatewayLogo from "../../../../assets/logos/llm-gateway.svg";
 import petLogo from "../../../../assets/logos/pet-slm.svg";
-import { yearToX } from "../constants";
+import allyLogo from "../../../../assets/logos/ally-checker.svg";
+import videoLogo from "../../../../assets/logos/video-gen.svg";
 
 const X = yearToX(2026);
 
-// ally-checker: a magnifier that ticks a box.
-function AllyChecker({ position }) {
-  const ref = useRef(null);
-  useFrame((s) => { if (ref.current) ref.current.rotation.y = Math.sin(s.clock.elapsedTime * 0.8) * 0.5; });
-  return (
-    <group position={position}>
-      <group ref={ref} position={[0, 1.7, 0]}>
-        <mesh><torusGeometry args={[0.9, 0.12, 12, 40]} /><Neon color="#7be0a8" /></mesh>
-        <mesh position={[0.75, -0.95, 0]} rotation={[0, 0, Math.PI / 4]}><cylinderGeometry args={[0.1, 0.1, 1, 10]} /><Neon color="#7be0a8" /></mesh>
-        <mesh position={[-0.2, -0.1, 0]} rotation={[0, 0, -Math.PI / 4]}><boxGeometry args={[0.14, 0.5, 0.1]} /><Neon color="#bdf3d6" /></mesh>
-        <mesh position={[0.15, 0.1, 0]} rotation={[0, 0, Math.PI / 4]}><boxGeometry args={[0.14, 0.9, 0.1]} /><Neon color="#bdf3d6" /></mesh>
-      </group>
-      <Halo color="#7be0a8" scale={4} position={[0, 1.7, 0]} />
-      <Label text="ally-checker" position={[0, -0.5, 1]} scale={0.45} font="ui-monospace, monospace" color="#ede6e4" size={90} />
-    </group>
-  );
-}
-
-// video-gen: a film frame with a play button.
-function FilmFrame({ position }) {
-  const ref = useRef(null);
-  useFrame((s) => { if (ref.current) ref.current.position.y = 1.9 + Math.sin(s.clock.elapsedTime * 1.1) * 0.15; });
-  return (
-    <group position={position}>
-      <group ref={ref}>
-        <mesh><boxGeometry args={[2.4, 1.5, 0.1]} /><meshStandardMaterial color="#161212" emissive="#b79cff" emissiveIntensity={0.25} /></mesh>
-        <mesh position={[0, 0, 0.08]} rotation={[0, 0, -Math.PI / 2]}><cylinderGeometry args={[0.38, 0.38, 0.1, 3]} /><Neon color="#b79cff" /></mesh>
-        {Array.from({ length: 6 }, (_, i) => (
-          <group key={i}>
-            <mesh position={[-1.35, -0.6 + i * 0.24, 0]}><boxGeometry args={[0.12, 0.12, 0.08]} /><Neon color="#b79cff" /></mesh>
-            <mesh position={[1.35, -0.6 + i * 0.24, 0]}><boxGeometry args={[0.12, 0.12, 0.08]} /><Neon color="#b79cff" /></mesh>
-          </group>
-        ))}
-      </group>
-      <Halo color="#b79cff" scale={4.5} position={[0, 1.9, 0]} />
-      <Label text="video-gen · hobby" position={[0, -0.5, 1]} scale={0.45} font="ui-monospace, monospace" color="#ede6e4" size={90} />
-    </group>
-  );
-}
-
+// The four things being built right now, as floating logos.
 export default function NowSet() {
   return (
     <group position={[X, 0, -3]}>
-      <Emblem url={gatewayLogo} label="LLM Gateway" glow="#e8706a" position={[3.8, 2.3, 0]} />
-      <Emblem url={petLogo} label="pet-slm" glow="#ff8f87" position={[-0.4, 2.3, 0]} phase={1.3} />
-      <AllyChecker position={[-3.4, 0, 0]} />
-      <FilmFrame position={[-6.6, 0, 0]} />
+      <Emblem url={gatewayLogo} label="LLM Gateway" glow="#e8706a" position={[3.8, 2.3, 0]} size={2.8} />
+      <Emblem url={petLogo} label="pet-slm" glow="#ff8f87" position={[0.7, 2.3, 0]} size={2.8} phase={1.3} />
+      <Emblem url={allyLogo} label="ally-checker" glow="#7be0a8" position={[-2.8, 2.3, 0]} size={2.8} phase={2.6} />
+      <Emblem url={videoLogo} label="video-gen · hobby" glow="#b79cff" position={[-6.3, 2.3, 0]} size={2.8} phase={3.9} />
     </group>
   );
 }

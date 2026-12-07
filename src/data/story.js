@@ -1,6 +1,8 @@
 import { PROFILE } from "./profile";
 import gatewayLogo from "../assets/logos/llm-gateway.svg";
 import petLogo from "../assets/logos/pet-slm.svg";
+import allyLogo from "../assets/logos/ally-checker.svg";
+import videoLogo from "../assets/logos/video-gen.svg";
 
 // Order = the journey: now -> past -> future. `year` drives the time counter.
 // kind: "intro" | "era" | "outro". era: mood for music and colour grade.
@@ -22,9 +24,9 @@ export const SLIDES = [
         text: "A proxy between an app and an LLM provider. Keys, cost tracking, rate limits, budget caps, a dashboard. Fast path on Redis; logging on a queue." },
       { title: "pet-slm", logo: petLogo, badge: "Scaffold · private", tags: ["Python", "Distillation"],
         text: "A small language model that behaves like a pet. A big teacher model writes the lessons; a small student learns them. Aims to run on an 8 GB laptop." },
-      { title: "ally-checker", badge: "Early · private", tags: ["Accessibility", "Cross-platform"],
+      { title: "ally-checker", logo: allyLogo, badge: "Early · private", tags: ["Accessibility", "Cross-platform"],
         text: "A cross-platform accessibility testing app. Just getting started." },
-      { title: "video-gen", badge: "Hobby · private", tags: ["Python", "Qwen3", "FLUX.2 Klein", "LTX-Video"],
+      { title: "video-gen", logo: videoLogo, badge: "Hobby · private", tags: ["Python", "Qwen3", "FLUX.2 Klein", "LTX-Video"],
         text: "A local pipeline that turns a written story into a storyboard and animated preview. A human reviews each stage." },
       { title: "This portfolio", badge: "Live", tags: ["React", "Vite", "Keyboard-friendly"], link: PROFILE.links.github,
         text: "You're inside it. Two views: this story, and a one-page resume." },

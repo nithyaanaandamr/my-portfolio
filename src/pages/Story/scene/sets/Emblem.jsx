@@ -30,7 +30,7 @@ export default function Emblem({ url, label, glow, position, size = 3.2, phase =
     <group position={position}>
       <group ref={group}>
         {map && (
-          <mesh>
+          <mesh renderOrder={1}>
             <planeGeometry args={[size, size]} />
             <meshBasicMaterial map={map} transparent toneMapped={false} side={THREE.DoubleSide} />
           </mesh>

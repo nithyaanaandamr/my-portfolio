@@ -10,8 +10,8 @@ export const PERSONAL = {
 
   interests: [
     { id: "fiction", title: "Fiction", label: "fiction", text: "I'm a fiction enthusiast. Hand me a good story." },
-    { id: "dance", title: "Dance", label: "dance", text: "I like to dance." },
-    { id: "art", title: "Sketching and art", label: "sketch + art", text: "I sketch and pursue art as a hobby. The doodles on this page are a nod to that." },
+    { id: "dance", title: "Dance", label: "dance", text: "I like to move it.. move it.." },
+    { id: "art", title: "Sketching and art", label: "sketch + art", text: "Music, paint, writing - my creative brain craves its own feed." },
   ],
 
   // `label` is the short handwritten word on the sticky note.
@@ -22,5 +22,4 @@ export const PERSONAL = {
     { id: "productivity", title: "Tools that help everyone", label: "better tools", text: "Tools that make the whole team more productive, like the ones my team uses daily." },
   ],
 
-  outlook: "I'm a liberal.",
 };

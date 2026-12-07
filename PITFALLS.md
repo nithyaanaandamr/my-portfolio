@@ -7,7 +7,7 @@
 - **Private repos:** `pet-slm` and `ally-checker` are private, so they are named without links. Status labels ("Scaffold", "Early") must match the repo; update them as the repos grow.
 - **video-gen is a hobby:** story only, deliberately not on the resume. Shown as "Hobby", not a project. Private repo, no link. It does not use LoRA (its own PITFALLS.md says so).
 - **"Next" slide is a draft** of future goals. The owner should reword it.
-- **Personal facts:** `src/data/personal.js` holds only what the owner gave (travel route, interests, values, outlook). Don't add anecdotes, dates or places. Doodles of Palani (hills) and Dubai (skyline) are deliberately neutral.
+- **Personal facts:** `src/data/personal.js` holds only what the owner gave (travel route, interests, values). Don't add anecdotes, dates or places. Doodles of Palani (hills) and Dubai (skyline) are deliberately neutral.
 - **Outlook line:** `PERSONAL.outlook` ("I'm a liberal.") is the owner's choice and is shown plainly on the Values slide. It is one field; deleting it hides the line.
 
 ## Routing

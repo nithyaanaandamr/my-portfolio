@@ -2,6 +2,7 @@ import HelloSet from "./HelloSet";
 import TravelsSet from "./TravelsSet";
 import InterestsSet from "./InterestsSet";
 import ValuesSet from "./ValuesSet";
+import JackSet from "./JackSet";
 import NowSet from "./NowSet";
 import ZohoSet from "./ZohoSet";
 import InternSet from "./InternSet";
@@ -15,6 +16,7 @@ export const SETS = {
   travels: TravelsSet,
   interests: InterestsSet,
   values: ValuesSet,
+  jack: JackSet,
   now: NowSet,
   zoho: ZohoSet,
   intern: InternSet,

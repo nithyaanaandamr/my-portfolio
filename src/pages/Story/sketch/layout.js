@@ -10,6 +10,7 @@ export const STOPS = {
   travels: { x: 1500, y: -120, tilt: 1 },
   interests: { x: 3000, y: 60, tilt: -0.8 },
   values: { x: 4500, y: -60, tilt: 0.6 },
+  jack: { x: 6000, y: 0, tilt: 0.5 },
   now: { x: 5400, y: WORK_ROW_Y, tilt: 0 },
   zoho: { x: 3900, y: WORK_ROW_Y, tilt: -0.6 },
   intern: { x: 2500, y: WORK_ROW_Y, tilt: 0.8 },

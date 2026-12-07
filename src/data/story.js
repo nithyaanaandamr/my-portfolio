@@ -42,7 +42,12 @@ export const SLIDES = [
     title: "What I care about",
     lede: "Four ideas that show up in my work, too.",
     items: PERSONAL.values,
-    aside: PERSONAL.outlook,
+  },
+  {
+    id: "jack", section: "me", era: "personal", kind: "era", rail: "In short",
+    kicker: "About me · In short",
+    title: "In short, I'm a jack of all trades",
+    lede: "Code, travel, books, dance, sketches. All four suits, one card.",
   },
   {
     id: "now", section: "work", era: "present", kind: "era", year: 2026, rail: "Now",
@@ -109,7 +114,7 @@ export const SLIDES = [
       { title: "Ship LLM Gateway", text: "From foundations to a deployed product people can point their apps at." },
       { title: "Small models with personality", text: "Train, test and run pet-slm on an ordinary laptop." },
       { title: "Accessibility by default", text: "Grow ally-checker into tooling that catches problems before users do." },
-      { title: "A new chapter in Australia", text: `${PROFILE.workRights}.` },
+      { title: "A new chapter in Australia?", text: `${PROFILE.workRights}. (Extensible if luck favours ;p)` },
     ],
   },
   {

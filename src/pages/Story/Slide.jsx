@@ -47,7 +47,6 @@ export default function Slide({ slide, headingRef }) {
       <p className="lede">{slide.lede}</p>
       {slide.route && <Route stops={slide.route} />}
       {slide.items && <ul className="cards">{slide.items.map((it) => <Card key={it.title} item={it} />)}</ul>}
-      {slide.aside && <p className="aside">{slide.aside}</p>}
       {slide.kind === "outro" && <ContactLinks />}
       {slide.kind === "intro" && <p className="hint">Press <kbd>→</kbd> to start. <kbd>R</kbd> jumps to the resume.</p>}
     </section>

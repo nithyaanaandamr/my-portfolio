@@ -284,3 +284,51 @@ export function Horizon({ d = 0, ...at }) {
     </G>
   );
 }
+
+// 20 x 20: one card suit. kind: "spade" | "heart" | "diamond" | "club"
+const SUITS = {
+  spade: { ink: "M10 2C4 8 2 11 4 14C6 16 9 14.5 9.5 12.5C9.5 15 9 17 7 18L13 18C11 17 10.5 15 10.5 12.5C11 14.5 14 16 16 14C18 11 16 8 10 2Z", tone: "ink", fill: "blue" },
+  heart: { ink: "M10 17C2 11 1 6 4 4C7 2 9.5 4 10 6C10.5 4 13 2 16 4C19 6 18 11 10 17Z", tone: "coral", fill: "coral" },
+  diamond: { ink: "M10 2L17 10L10 18L3 10Z", tone: "coral", fill: "mustard" },
+  club: { ink: `${circle(10, 6.5, 3.6)}${circle(5.6, 12, 3.6)}${circle(14.4, 12, 3.6)}M10 11L10 18M7 18L13 18`, tone: "ink", fill: "mint" },
+};
+export function Suit({ kind, d = 0, ...at }) {
+  const { ink, tone, fill } = SUITS[kind];
+  return (
+    <G {...at}>
+      <Wash path={ink} tone={fill} d={d + 0.8} />
+      <Ink path={ink} tone={tone} d={d} />
+    </G>
+  );
+}
+
+// 130 x 190: a Jack with all four suits, one in each corner
+export function JackCard({ d = 0, ...at }) {
+  const corner = (
+    <>
+      <Ink path="M19 11H9M14 11V22C14 28 8 28 7 23" d={d + 1.3} />
+      <Suit kind="heart" x={8} y={30} s={0.55} d={d + 1.4} />
+    </>
+  );
+  return (
+    <G {...at}>
+      <Wash path="M14 4H116Q126 4 126 14V176Q126 186 116 186H14Q4 186 4 176V14Q4 4 14 4Z" tone="paper" d={d} />
+      <Ink path="M14 4H116Q126 4 126 14V176Q126 186 116 186H14Q4 186 4 176V14Q4 4 14 4Z" bold d={d} />
+      <Ink path="M26 30H104V160H26Z" tone="soft" d={d + 0.3} />
+      {corner}
+      <g transform="rotate(180 65 95)">{corner}</g>
+      <Suit kind="spade" x={28} y={32} s={0.9} d={d + 0.6} />
+      <Suit kind="heart" x={82} y={32} s={0.9} d={d + 0.8} />
+      <Suit kind="diamond" x={28} y={140} s={0.9} d={d + 1} />
+      <Suit kind="club" x={82} y={140} s={0.9} d={d + 1.2} />
+      <Wash path="M50 66C52 52 78 52 80 66Z" tone="coral" d={d + 1.6} />
+      <Wash path="M42 138L42 116C48 106 58 102 65 102C72 102 82 106 88 116L88 138Z" tone="blue" d={d + 1.7} />
+      <Ink path="M50 66C52 52 78 52 80 66ZM46 66L84 66" d={d + 1.1} />
+      <Ink path={circle(65, 80, 13)} d={d + 1.2} />
+      <Ink path="M60 78L60 80M70 78L70 80M60 86C63 89 67 89 70 86" d={d + 1.5} />
+      <Ink path="M42 138L42 116C48 106 58 102 65 102C72 102 82 106 88 116L88 138" d={d + 1.4} />
+      <Ink path="M65 102L65 138M57 108L65 116L73 108" tone="coral" d={d + 1.8} />
+      <Ink path="M42 138H88" d={d + 1.9} />
+    </G>
+  );
+}

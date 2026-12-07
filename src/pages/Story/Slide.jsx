@@ -18,6 +18,16 @@ function Card({ item }) {
   );
 }
 
+function Route({ stops }) {
+  return (
+    <ol className="route" aria-label="Places, in order">
+      {stops.map((s) => (
+        <li key={s.id}>{s.place}{s.note && <span className="route-note"> ({s.note})</span>}</li>
+      ))}
+    </ol>
+  );
+}
+
 function ContactLinks() {
   return (
     <ul className="contact">
@@ -35,7 +45,9 @@ export default function Slide({ slide, headingRef }) {
       <p className="kicker">{slide.kicker}</p>
       <h1 id="slide-title" tabIndex={-1} ref={headingRef}>{slide.title}</h1>
       <p className="lede">{slide.lede}</p>
+      {slide.route && <Route stops={slide.route} />}
       {slide.items && <ul className="cards">{slide.items.map((it) => <Card key={it.title} item={it} />)}</ul>}
+      {slide.aside && <p className="aside">{slide.aside}</p>}
       {slide.kind === "outro" && <ContactLinks />}
       {slide.kind === "intro" && <p className="hint">Press <kbd>→</kbd> to start. <kbd>R</kbd> jumps to the resume.</p>}
     </section>

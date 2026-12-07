@@ -10,7 +10,7 @@
   --mono: ui-monospace, Consolas, monospace;
   font: 17px/1.55 var(--sans);
   color: var(--text);
-  background: var(--bg);
+  background: #f8f3ea; /* story paper, so first paint is not dark; the resume paints its own */
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }

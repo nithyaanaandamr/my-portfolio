@@ -53,7 +53,7 @@ export const SLIDES = [
     id: "now", section: "work", era: "present", kind: "era", year: 2026, rail: "Now",
     kicker: "Now · 2026",
     title: "Building in the open",
-    lede: "Alongside work, I'm building towards one idea: AI you can run, trust and let everyone use. Plus one hobby for fun.",
+    lede: "Alongside work, I'm building towards one idea: AI you can run, trust and let everyone use. Plus creative endeavors.",
     items: [
       { title: "LLM Gateway", logo: gatewayLogo, badge: "Phase 0 · foundations", tags: ["TypeScript", "Fastify", "Redis", "Postgres"], link: "https://github.com/nithyaanaandamr/LLM_Gateway",
         text: "A proxy between an app and an LLM provider. Keys, cost tracking, rate limits, budget caps, a dashboard. Fast path on Redis; logging on a queue." },
@@ -114,6 +114,7 @@ export const SLIDES = [
       { title: "Ship LLM Gateway", text: "From foundations to a deployed product people can point their apps at." },
       { title: "Small models with personality", text: "Train, test and run pet-slm on an ordinary laptop." },
       { title: "Accessibility by default", text: "Grow ally-checker into tooling that catches problems before users do." },
+      { title: "Publish my own book", text: "A creative goal to sit alongside the technical ones." },
       { title: "A new chapter in Australia?", text: `${PROFILE.workRights}. (Extensible if luck favours ;p)` },
     ],
   },

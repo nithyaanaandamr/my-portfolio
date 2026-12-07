@@ -264,9 +264,10 @@ export function Signpost({ d = 0, ...at }) {
   return (
     <G {...at}>
       <Ink path="M40 14L40 148M26 148L54 148" d={d} />
-      <Ink path="M40 22L120 22L134 34L120 46L40 46Z" d={d + 0.3} />
-      <Ink path="M40 58L110 58L124 70L110 82L40 82Z" d={d + 0.45} />
-      <Ink path="M40 94L116 94L130 106L116 118L40 118Z" d={d + 0.6} />
+      <Ink path="M40 18L120 18L134 30L120 42L40 42Z" d={d + 0.3} />
+      <Ink path="M40 46L110 46L124 58L110 70L40 70Z" d={d + 0.45} />
+      <Ink path="M40 74L116 74L130 86L116 98L40 98Z" d={d + 0.6} />
+      <Ink path="M40 102L106 102L120 114L106 126L40 126Z" d={d + 0.75} />
     </G>
   );
 }

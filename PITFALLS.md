@@ -21,3 +21,14 @@
 
 ## AI-readable metadata
 - `index.html` has Person JSON-LD and `public/llms.txt` summarises the site. Update both when title or links change.
+
+## 3D story (src/pages/Story/scene)
+- **World layout:** the timeline runs along the x axis (past = -x, future = +x), 20 units per year (`UNITS_PER_YEAR`). Each slide id has a camera pose in `scene/constants.js`. Add a pose when you add a slide, or the camera has nowhere to go.
+- **Camera flight:** a curve from wherever the camera is now to the new pose (`Director.jsx`). That's why clicking mid-flight still looks smooth. The "future" pose has a `via` point that flies through the present gate.
+- **Lazy load:** three.js (~0.7 MB) loads only on the story page, so the resume stays light.
+- **Fallbacks:** no WebGL, or a scene crash, shows a plain gradient and the text panel still works. Reduced motion: no autoplay, instant camera cuts, no grain.
+- **Autoplay:** on by default. Any key, click, scroll or touch turns it off (except the Play and Music buttons, marked `data-keep-playing`). Dwell time grows with the number of cards.
+- **Music:** generated live with the Web Audio API (`src/audio/ambient.js`), no audio files, no licences. Off by default; browsers only allow sound after a click, which the toggle provides.
+- **Lint:** `react-hooks/immutability` rejects mutating objects built in render. Build mutable animation state lazily inside `useFrame` (see `CollegeSet.jsx`).
+- **Testing headless:** `#/?slide=<id>` deep-links a slide. Chrome headless needs `--use-angle=swiftshader --enable-unsafe-swiftshader` for WebGL.
+- **Look:** no post-processing glow; halos are additive sprites. Cheaper, works on weak GPUs.

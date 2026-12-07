@@ -1,16 +1,17 @@
 import { PROFILE } from "./profile";
 
 // Order = the journey: now -> past -> future. `year` drives the time counter.
-// kind: "intro" | "era" | "outro"
+// kind: "intro" | "era" | "outro". era: mood for music and colour grade.
+// dwell: seconds the autoplay stays on the slide.
 export const SLIDES = [
   {
-    id: "hello", kind: "intro", year: 2026, rail: "Hello",
+    id: "hello", era: "present", kind: "intro", year: 2026, rail: "Hello",
     kicker: "A story, told in reverse",
     title: "Hi, I'm Nithyaanaandam.",
     lede: "I build editors, real-time collaboration and accessible web apps, and lately AI tooling. We'll start from today, travel back to where it began, then look ahead.",
   },
   {
-    id: "now", kind: "era", year: 2026, rail: "Now",
+    id: "now", era: "present", kind: "era", year: 2026, rail: "Now",
     kicker: "Now · 2026",
     title: "Building in the open",
     lede: "Alongside work, I'm building towards one idea: AI you can run, trust and let everyone use. Plus one hobby for fun.",
@@ -28,7 +29,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: "zoho", kind: "era", year: 2023, rail: "Zoho",
+    id: "zoho", era: "past", kind: "era", year: 2023, rail: "Zoho",
     kicker: "2023 – today · Zoho Corporation",
     title: "Member Technical Staff (SDE 2)",
     lede: "Front-end engineering on a large web application, close to the hard part: many people editing together, in real time.",
@@ -44,7 +45,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: "intern", kind: "era", year: 2022, rail: "Intern",
+    id: "intern", era: "past", kind: "era", year: 2022, rail: "Intern",
     kicker: "Oct 2022 – May 2023 · Project Trainee, Zoho",
     title: "One person, one Windows app",
     lede: "My first real product. I built a social-forum style app on my own: post, comment, react.",
@@ -54,7 +55,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: "college", kind: "era", year: 2019, rail: "College",
+    id: "college", era: "past", kind: "era", year: 2019, rail: "College",
     kicker: "2019 – 2023 · B.E. Computer Science, Anna University",
     title: "Where it started",
     lede: "CGPA 9.3/10, First Class with Distinction. Two projects where I first met AI.",
@@ -66,7 +67,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: "future", kind: "era", year: 2028, prefix: "→", rail: "Next",
+    id: "future", era: "future", kind: "era", year: 2028, prefix: "→", rail: "Next",
     kicker: "Next",
     title: "Where I'm headed",
     lede: "A direction, not a promise.",
@@ -78,7 +79,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: "contact", kind: "outro", year: 2026, rail: "Talk",
+    id: "contact", era: "future", kind: "outro", year: 2026, rail: "Talk",
     kicker: "The end (for now)",
     title: "Let's talk.",
     lede: "The formal version of this story fits on one page.",

@@ -78,7 +78,7 @@ export default function Story() {
 
       <main className={`stage stage-${slide.kind}`}>
         <div className="panel-wrap">
-          {slide.year && <YearCounter year={slide.year} prefix={slide.prefix} />}
+          {slide.year && <YearCounter year={slide.year} prefix={slide.prefix} suffix={slide.suffix} />}
           <div className="panel">
             <Slide key={slide.id} slide={slide} headingRef={headingRef} />
           </div>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Counts from the last shown year to `year`, like a time machine dial.
-export default function YearCounter({ year, prefix = "" }) {
+export default function YearCounter({ year, prefix = "", suffix = "" }) {
   const [shown, setShown] = useState(year);
   const current = useRef(year);
 
@@ -24,7 +24,7 @@ export default function YearCounter({ year, prefix = "" }) {
 
   return (
     <span className="year" aria-hidden="true">
-      {prefix} {shown}
+      {prefix} {shown}{suffix && <>,<small>{suffix}</small></>}
     </span>
   );
 }

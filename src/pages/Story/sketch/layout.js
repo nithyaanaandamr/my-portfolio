@@ -24,8 +24,8 @@ export const TRAIL_DROP = 285;
 export const anchorOf = (id) => ({ x: STOPS[id].x, y: STOPS[id].y + TRAIL_DROP });
 
 // Year -> x on the work row, by straight lines between the stops that have a year.
-const YEAR_X = [[2019, STOPS.college.x], [2022, STOPS.intern.x], [2023, STOPS.zoho.x], [2026, STOPS.now.x], [2028, STOPS.future.x]];
-export const RULER_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028];
+const YEAR_X = [[2019, STOPS.college.x], [2022, STOPS.intern.x], [2023, STOPS.zoho.x], [2026, STOPS.now.x], [2027, STOPS.future.x]];
+export const RULER_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
 export const STOP_YEARS = YEAR_X.map(([year]) => year);
 
 export function yearToX(year) {

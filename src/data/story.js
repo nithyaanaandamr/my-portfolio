@@ -109,7 +109,7 @@ export const SLIDES = [
     id: "future", section: "work", era: "future", kind: "era", year: 2027, prefix: "→", suffix: "and beyond!", rail: "Next",
     kicker: "Next",
     title: "Where I'm headed",
-    lede: "A direction, not a promise.",
+    lede: "Sailing the high seas with just enough checkpoints!",
     items: [
       { title: "Ship LLM Gateway", text: "From foundations to a deployed product people can point their apps at." },
       { title: "Small models with personality", text: "Train, test and run pet-slm on an ordinary laptop." },

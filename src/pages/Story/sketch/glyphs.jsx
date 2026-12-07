@@ -259,33 +259,6 @@ export function Arrow({ tone = "ink", d = 0, ...at }) {
   );
 }
 
-// 140 x 150: signpost, arms point right
-export function Signpost({ d = 0, ...at }) {
-  return (
-    <G {...at}>
-      <Ink path="M40 14L40 148M26 148L54 148" d={d} />
-      <Ink path="M40 18L120 18L134 30L120 42L40 42Z" d={d + 0.3} />
-      <Ink path="M40 46L110 46L124 58L110 70L40 70Z" d={d + 0.45} />
-      <Ink path="M40 74L116 74L130 86L116 98L40 98Z" d={d + 0.6} />
-      <Ink path="M40 102L106 102L120 114L106 126L40 126Z" d={d + 0.75} />
-    </G>
-  );
-}
-
-// 300 x 160: a road to the horizon, with the sun coming up
-export function Horizon({ d = 0, ...at }) {
-  return (
-    <G {...at}>
-      <Wash path="M196 64A30 30 0 0 1 256 64Z" tone="mustard" d={d + 1.2} />
-      <Ink path="M0 64C80 62 200 66 300 63" d={d} />
-      <Ink path="M196 64A30 30 0 0 1 256 64" tone="coral" d={d + 0.4} />
-      <Ink path="M226 22L226 10M196 34L188 26M256 34L264 26" tone="coral" d={d + 0.6} />
-      <Ink path="M20 160C70 130 120 100 214 66M120 160C150 126 190 96 226 66" d={d + 0.3} />
-      <Ink path="M76 150L86 142M118 124L126 117M160 100L166 95M196 80L200 77" tone="soft" d={d + 0.8} />
-    </G>
-  );
-}
-
 // 20 x 20: one card suit. kind: "spade" | "heart" | "diamond" | "club"
 const SUITS = {
   spade: { ink: "M10 2C4 8 2 11 4 14C6 16 9 14.5 9.5 12.5C9.5 15 9 17 7 18L13 18C11 17 10.5 15 10.5 12.5C11 14.5 14 16 16 14C18 11 16 8 10 2Z", tone: "ink", fill: "blue" },
@@ -330,6 +303,62 @@ export function JackCard({ d = 0, ...at }) {
       <Ink path="M42 138L42 116C48 106 58 102 65 102C72 102 82 106 88 116L88 138" d={d + 1.4} />
       <Ink path="M65 102L65 138M57 108L65 116L73 108" tone="coral" d={d + 1.8} />
       <Ink path="M42 138H88" d={d + 1.9} />
+    </G>
+  );
+}
+
+// 320 x 100: open sea. Rows of waves over a blue wash.
+const waveRow = (y, up) => `M0 ${y}q10 ${up ? -8 : 8} 20 0${"t20 0".repeat(15)}`;
+export function Ocean({ d = 0, ...at }) {
+  return (
+    <G {...at}>
+      <Wash path="M0 20L320 20L320 100L0 100Z" tone="blue" d={d + 1} />
+      <Ink path={waveRow(20, true)} tone="blue" d={d} />
+      <Ink path={waveRow(46, false)} tone="soft" d={d + 0.3} />
+      <Ink path={waveRow(72, true)} tone="blue" d={d + 0.6} />
+      <Ink path={waveRow(96, false)} tone="soft" d={d + 0.9} />
+    </G>
+  );
+}
+
+// 40 x 22: a straw hat with a red band
+export function StrawHat({ d = 0, ...at }) {
+  return (
+    <G {...at}>
+      <Wash path="M10 12C10 -1 30 -1 30 12Z" tone="mustard" d={d + 0.8} />
+      <Ink path="M10 12C10 -1 30 -1 30 12" d={d} />
+      <Ink path="M2 13a18 6 0 1 0 36 0a18 6 0 1 0 -36 0" d={d + 0.3} />
+      <Ink path="M10.5 9C16 11 24 11 29.5 9" tone="coral" bold d={d + 0.6} />
+    </G>
+  );
+}
+
+// 130 x 120: a little ship with a straw-hat sail
+export function Ship({ d = 0, ...at }) {
+  return (
+    <G {...at}>
+      <Wash path="M65 16C102 24 108 52 104 72L65 72Z" tone="paper" d={d + 1} />
+      <Wash path="M20 80L112 80Q106 100 90 104L42 104Q26 100 20 80Z" tone="coral" d={d + 1.1} />
+      <Ink path="M65 12L65 86" d={d} />
+      <Ink path="M65 12L84 8L65 20" tone="coral" d={d + 0.3} />
+      <Ink path="M65 16C102 24 108 52 104 72L65 72" d={d + 0.2} />
+      <Ink path="M60 26C40 36 34 54 36 68L60 68" d={d + 0.4} />
+      <Ink path="M20 80L112 80Q106 100 90 104L42 104Q26 100 20 80Z" d={d + 0.5} />
+      <Ink path="M34 90L100 90" tone="soft" d={d + 0.8} />
+      <StrawHat x={66} y={42} s={0.95} d={d + 1} />
+    </G>
+  );
+}
+
+// 130 x 100: a small island with a palm. Label it with a Scribble.
+export function Island({ d = 0, ...at }) {
+  return (
+    <G {...at}>
+      <Wash path="M10 80C20 60 40 52 65 52C90 52 110 62 120 80Z" tone="mustard" d={d + 1} />
+      <Wash path="M64 22C54 14 46 16 38 26C48 24 56 24 64 22ZM64 22C60 10 68 6 80 8C74 12 70 16 64 22ZM64 22C74 16 86 20 90 30C80 26 72 24 64 22Z" tone="mint" d={d + 1.1} />
+      <Ink path="M10 80C20 60 40 52 65 52C90 52 110 62 120 80" d={d} />
+      <Ink path="M70 54C72 40 70 30 64 22" d={d + 0.3} />
+      <Ink path="M64 22C54 14 46 16 38 26M64 22C60 10 68 6 80 8M64 22C74 16 86 20 90 30" d={d + 0.5} />
     </G>
   );
 }

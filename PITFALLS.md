@@ -41,3 +41,8 @@
 - **Logos:** the four project logos are dark tiles; on paper they're shown inside polaroid frames, which keeps them readable without redrawing them.
 - **Font:** Caveat (handwriting, OFL) via `@fontsource/caveat`, latin subset only, used for decoration, kickers and short labels. Body text stays in the system font for readability.
 - **Colours:** coral `#e8706a` is too light for text on paper (about 2.8:1). Text uses `--coral-ink` `#b4443d` (5:1+). The story palette is scoped to `.story`, so the resume's look is untouched. `index.css` paints the root in paper colour only to avoid a dark flash on first load.
+
+## Story position across the resume
+- The story rewrites the URL to `#/?slide=<id>` on every slide (`history.replaceState`, so no extra history entries and no `hashchange`). Browser Back from the resume therefore lands on the same slide.
+- The resume's "Back to the story" link reads the last slide id from `sessionStorage` (`story:lastSlide`); with nothing stored it falls back to `#/` (first slide).
+- Returning restarts autoplay from that slide, same as any deep link.

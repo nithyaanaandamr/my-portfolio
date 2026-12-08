@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "@fontsource/caveat/latin-500.css";
 import "@fontsource/caveat/latin-700.css";
 import { SLIDES } from "../../data/story";
+import { LAST_SLIDE_KEY } from "../../hooks/lastSlide";
 import { useAmbient } from "../../hooks/useAmbient";
 import { useAutoplay } from "../../hooks/useAutoplay";
 import Sketchbook from "./sketch/Sketchbook";
@@ -63,6 +64,12 @@ export default function Story() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // Keep the URL on the current slide so the resume's back link and the browser's Back return here.
+  useEffect(() => {
+    window.history.replaceState(null, "", `#/?slide=${slide.id}`);
+    sessionStorage.setItem(LAST_SLIDE_KEY, slide.id);
+  }, [slide.id]);
 
   // After the viewer navigates, move focus to the new heading so screen readers announce it.
   useEffect(() => { if (moved.current) headingRef.current?.focus({ preventScroll: true }); }, [index]);

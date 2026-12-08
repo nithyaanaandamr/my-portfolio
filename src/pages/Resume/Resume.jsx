@@ -1,4 +1,5 @@
 import { PROFILE, SKILLS, EXPERIENCE, PROJECTS, EARLIER_PROJECTS, EDUCATION } from "../../data/profile";
+import { LAST_SLIDE_KEY } from "../../hooks/lastSlide";
 import "./resume.css";
 
 const strip = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -21,12 +22,18 @@ function Entry({ left, right, children }) {
   );
 }
 
+// Back link returns to the slide the viewer left (see PITFALLS.md: story position).
+const storyHref = () => {
+  const id = sessionStorage.getItem(LAST_SLIDE_KEY);
+  return id ? `#/?slide=${id}` : "#/";
+};
+
 export default function Resume() {
   const { links } = PROFILE;
   return (
     <div className="resume-wrap">
       <div className="toolbar no-print">
-        <a className="btn" href="#/">← Back to the story</a>
+        <a className="btn" href={storyHref()}>← Back to the story</a>
         <button className="btn primary" onClick={() => window.print()}>Download PDF</button>
       </div>
 
